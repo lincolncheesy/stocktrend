@@ -1,0 +1,3 @@
+Disclaimer: 
+
+Please note that this website is strictly a Proof of Concept (POC) built for fun. While the market sentiment panel pulls live text from public RSS feeds (such as Yahoo Finance and Truth Social), all stock price charts, technical indicators, and AI predictions are generated using completely randomized mock data to simulate functionality. Because the data displayed here is entirely inaccurate and simulated, this tool does not provide financial advice and absolutely should not be used to inform real-world stock purchases, trading strategies, or any financial decisions. Always consult a certified financial professional before making investments.
