@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockTrend - AI Market Analysis</title>
+    <meta name="description" content="AI-powered stock market analysis tool providing technical indicators, sentiment analysis, and predictions.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i data-lucide="trending-up"></i>
+                <h1>StockTrend</h1>
+            </div>
+            <div class="disclaimer">
+                <i data-lucide="alert-circle"></i>
+                <p>For educational and informational purposes only. Not financial advice.</p>
+            </div>
+        </header>
+
+        <!-- Input Panel -->
+        <section class="input-panel glass-panel">
+            <form id="analysis-form">
+                <div class="input-group">
+                    <label for="stock-code">Stock Code</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="stock-code" placeholder="e.g. AAPL, TSLA" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="duration">Timeframe</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="clock"></i>
+                        <select id="duration">
+                            <option value="5m">5 minutes</option>
+                            <option value="10m">10 minutes</option>
+                            <option value="15m">15 minutes</option>
+                            <option value="1h">1 hour</option>
+                            <option value="2h">2 hours</option>
+                            <option value="1d">1 day</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" id="analyze-btn" class="primary-btn">
+                    <span class="btn-text">Analyze</span>
+                    <i data-lucide="zap"></i>
+                </button>
+            </form>
+        </section>
+
+        <!-- Loading State -->
+        <div id="loading-state" class="loading-state hidden">
+            <div class="loader"></div>
+            <p>Analyzing market data...</p>
+        </div>
+
+        <!-- Dashboard -->
+        <main id="dashboard" class="dashboard hidden">
+            <!-- Chart Section -->
+            <section class="chart-section glass-panel">
+                <div class="section-header">
+                    <h2>Price Action</h2>
+                    <span id="current-price" class="price-badge"></span>
+                </div>
+                <div id="candlestick-chart"></div>
+            </section>
+
+            <!-- Grid Layout for remaining components -->
+            <div class="dashboard-grid">
+                <!-- Technical Indicators -->
+                <section class="technical-section glass-panel">
+                    <div class="section-header">
+                        <h2>Technical Indicators</h2>
+                    </div>
+                    <div class="indicators-grid" id="indicators-container">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Market Sentiment -->
+                <section class="sentiment-section glass-panel">
+                    <div class="section-header">
+                        <h2>Market Sentiment</h2>
+                    </div>
+                    <ul class="sentiment-list" id="sentiment-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </section>
+
+                <!-- Prediction Panel -->
+                <section class="prediction-section glass-panel">
+                    <div class="section-header">
+                        <h2>AI Prediction</h2>
+                    </div>
+                    <div class="prediction-content">
+                        <div class="prediction-top">
+                            <div class="metric">
+                                <span class="label">Direction</span>
+                                <span class="value" id="pred-direction">--</span>
+                            </div>
+                            <div class="metric">
+                                <span class="label">Confidence</span>
+                                <span class="value" id="pred-confidence">--</span>
+                            </div>
+                        </div>
+                        <div class="reasons">
+                            <h3>Key Reasons</h3>
+                            <ul id="pred-reasons"></ul>
+                        </div>
+                        <div class="scenarios">
+                            <div class="scenario best">
+                                <h4>Best Case</h4>
+                                <p id="scenario-best">--</p>
+                            </div>
+                            <div class="scenario likely">
+                                <h4>Likely</h4>
+                                <p id="scenario-likely">--</p>
+                            </div>
+                            <div class="scenario worst">
+                                <h4>Worst Case</h4>
+                                <p id="scenario-worst">--</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+</html>
